@@ -1,0 +1,5 @@
+Welcome to the fzyTest wiki!
+linux各版本比较
+SUSE：企业版，做服务器较好，有免费版的OPENSUSE（桌面较好，软件包全）
+REDHAT:企业版，做服务器较好，有桌面版FEDORA，更新较快。
+UBUNTU:安装配置简单，常用于桌面系统，另有常更新的版本的debian
