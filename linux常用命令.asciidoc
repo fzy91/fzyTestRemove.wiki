@@ -1,0 +1,75 @@
+echo 
+
+touch 建立新文档
+
+cp 复制文档文件
+
+rm 删除文档文件
+
+mv 移动文档目录或更名
+
+mkdir 建立目录（文件夹）
+
+rmdir 删除目录或文件夹
+
+passwd 改密码
+
+who 查看当前连接数
+
+cat /proc/version  查看版本
+
+cat /etc/passwd  查看用户
+
+cat /etc/group  查看用户组
+
+uname -a  内核版本号
+
+fdisk -l 磁盘空间大小
+
+df -h 分区空间
+
+du -sh 当前目录已占空间
+
+route  路由
+
+tar zxvf  解压（tgz）
+
+unrar 解压（rar）
+
+
+unzip 解压（zip）
+
+cat /proc/cpuinfo 查看内核详情
+
+top 查看内存使用情况
+
+两台机器间传输文件 scp -v  PaaS_V200R001C00B135.tgz.sha256 root@10.175.102.65:/usr/fzy   文件+目标机用户名@目标地址IP：目标文件地址
+
+netstat 查看端口使用情况
+
+cat /etc/issue 查看系统版本
+
+cat /var/log/*.log
+　　如果日志在更新，如何实时查看 tail -f /var/log/messages
+　　还可以使用 watch -d -n 1 cat /var/log/messages
+　　-d表示高亮不同的地方，-n表示多少秒刷新一次。
+　　该指令，不会直接返回命令行，而是实时打印日志文件中新增加的内容，这一特性，对于查看日志是非常有效的。如果想终止输出，按 Ctrl+C 即可。
+
+
+
+find ./ |xargs grep /opt/kong
+
+
+find -name '*.rockspec' | xargs perl -pi -e 's|\/opt\/kong_src|\/opt\/kong_src\/rockserver|g'   替换所有文件的对应字符串
+
+
+./openresty/nginx/sbin/nginx
+
+//添加默认网关
+# route add default gw IP
+
+export ABC=
+
+设置过期时间
+vi /etc/profile
+找到TMOUT=的地方改成0就永久不会断了
