@@ -1,5 +1,31 @@
-Welcome to the fzyTest wiki!
 linux各版本比较
 SUSE：企业版，做服务器较好，有免费版的OPENSUSE（桌面较好，软件包全）
 REDHAT:企业版，做服务器较好，有桌面版FEDORA，更新较快。
 UBUNTU:安装配置简单，常用于桌面系统，另有常更新的版本的debian
+
+
+建容器
+docker run -ti --name="fzy_kong" -v /home/fzy/APIMgt-PaaS2.0:/home/diego-acceptance-tests 9.91.17.110:5000/paas_test/dat:latest /bin/bash
+打开容器
+docker start fzy_kong
+docker attach fzy_kong
+
+停删容器
+docker stop fzy_kong
+docker rm fzy_kong
+
+
+
+远程桌面：
+1.cmd  mstsc
+2.Administrators
+
+
+抓包：tcpdump -i any -s0 -w test.pcap
+安装抓包工具:rpm -ivh *.rpm
+
+
+
+mvn clean install -Dmaven.test.skip=true
+
+mvn eclipse:eclipse 	
