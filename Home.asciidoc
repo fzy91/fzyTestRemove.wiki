@@ -29,3 +29,16 @@ docker rm fzy_kong
 mvn clean install -Dmaven.test.skip=true
 
 mvn eclipse:eclipse 	
+
+git操作
+down： git clone git@code.XXXXXXXXXXX
+创建分支： git branch new_branch
+切换分支：git checkout new_branch
+
+
+提交步骤：1.git pull    更新至最新
+		  2.修改代码
+		  3.git status  查看状态（确认）
+		  4.git add -A  全部提交
+		  5.git commit -m "提交备注" 
+		  6.git push (origin branch) 推到远程库 
