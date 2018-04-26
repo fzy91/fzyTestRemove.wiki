@@ -88,3 +88,13 @@ RETIRED（退役）
 
 BLOCKED（阻塞）
 	暂时阻止访问该API，运行时调用被阻塞，且API不在API Store中显示
+
+
+Creator（创建者）  
+创建者是一个了解API 方面技术（接口、文档、版本等），属于技术型的人，并使用API publisher 来提供 API 到API store 中去。创建者使用 API Store 查看API 使用者提供的评级和反馈信息。创建者可以添加API 到store 中，但不能管理它们的生命周期。 
+
+ Publisher（发布者）  
+发布者管理一组跨企业或业务单位的API ，并控制API 的生命周期，订阅，以及收费方面的事情。发布者也对API 的使用模式感兴趣，能访问所有API 的统计信息。  
+
+ Subscriber（订阅者）  
+订阅者使用API store 来发现API ，订阅 API ，获取访问令牌以及调用API。
