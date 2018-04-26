@@ -67,3 +67,24 @@ API聚合
 用户数据管理
 自定义脚本扩展（JS/Ruby/groovy）
 
+
+
+API 是发布的接口，而服务是后台运行的执行程序。API 有它们自己的生命周期，独立于它们依赖的后端服务。此生命周期由API 发布者角色来管理。  以下是默认的API 生命周期中可用的状态： 
+
+CREATED（创建）
+	API 元数据被添加到API Store，但没有被部署到API gateway，因此，在API Store中对订阅者是不可见的。
+
+ PROTOTYPED（原型）
+	API 已经被部署，并作为原型发布到了API Store。原型API通常是一个模拟实现，为了获得其可用性的反馈信息而公开。用户不订阅也可以调用此API。 
+
+PUBLISHED（发布）
+	API 在API Store中可见，并能被订阅。
+ 
+DEPRECATED（过时）
+	当API 是过时状态，不能进行订阅。但API仍然部署在Gateway，并对现有订阅者在运行时可用。现有订阅者可以继续使用它，直到它退役（RETIRED）。
+ 
+RETIRED（退役）
+	API 从API gateway上取消发布，并从API Store中删除。 
+
+BLOCKED（阻塞）
+	暂时阻止访问该API，运行时调用被阻塞，且API不在API Store中显示
