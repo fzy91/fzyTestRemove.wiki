@@ -55,3 +55,74 @@ API
 租户 对应的集群类型
 租户下各项目中集群类型记录（一个项目可以同时拥有两种集群：专有+共享）
 查询租户集群
+
+
+设置环境变量：
+export PAAS_CRYPTO_PATH=/var/paas/srv/kubernetes;
+alias kubectl='/var/paas/kubernetes/kubectl --client-certificate=${PAAS_CRYPTO_PATH}/server.cer --client-key=${PAAS_CRYPTO_PATH}/server_key.pem --certificate-authority=${PAAS_CRYPTO_PATH}/ca.crt -s https://kubernetes.default.svc.cluster.local:443';
+
+获取TRM的POD状态及所在IP
+ kubectl get pod -n manage | grep trm
+ kubectl get pod -n manage -o wide | grep trm
+ kubectl describe node  -n manage | grep Addr
+ 100.109.222.238    100.109.185.10
+ 
+ 进容器
+ kubectl exec -it   -n manage bash
+ 
+获取TRM服务地址IP：
+ kubectl get service -n manage | grep trm
+ 
+ 
+  sudo docker images |grep tenant-resource-manager 
+  sudo docker rmi   -f 
+ 
+ 载入现成镜像（CI出的镜像）及更换
+ sudo docker load -i tenant-resource-manager-2.5.29.tar.gz
+ sudo docker images |grep tenant-resource-manager 
+ sudo docker tag da1c880715a7 100.109.222.96:20202/root/tenant-resource-manager:2.6.4
+ sudo docker push 100.109.222.96:20202/root/tenant-resource-manager:2.6.4
+ kubectl  edit deploy -n manage trm-apiserver
+ 
+ 
+ 
+ 更新镜像（自己编译的tar包）
+ sudo docker run  -idt 100.109.222.96:20202/root/tenant-resource-manager:2.4.17 sh
+ 
+ sudo docker cp /home/paas/tenant-resource-manager.tgz id:/home/paas
+ 
+ sudo docker exec -it id sh
+ cd /var/paas/tenant-resource-manager
+ rm –rf  *
+ cp /home/paas/[文件压缩包]  ./
+ tar -zxvf tenant-resource-manager.tgz
+ chown –R paas:paas *
+ chmod +x start.sh
+ exit
+ 
+ sudo docker commit id 100.109.222.96:20202/root/tenant-resource-manager:2.4.19
+ sudo docker push 100.109.222.96:20202/root/tenant-resource-manager:2.4.18
+ 
+ kubectl  edit deploy -n manage trm-apiserver
+ 
+ 
+ 
+ 连接数据库
+ kubectl get pod -n manage -o wide | grep dbagent
+ ssh IP（dbagent所在IP）
+ cd /opt/paas/oss/manager/apps/DBAgent/bin/
+ ./dbsvc_adm -cmd query-db-instance | grep mysql | grep paasdbsvr
+
+sudo  /opt/mysql/bin/mysql -h 172.31.30.206 -udbuser -P32080 -pAdmin@123 
+
+sudo /opt/mysql/bin/mysql -h dbproxyservice.manage.svc.cluster.local --port=26556 -u ossdbuser -pChangeme_123
+
+PAAS管理员账号
+op_svc_servicestage  QAZ2wsx@123!
+
+更改数据库端口
+ kubectl get secret -n manage | grep trm
+ kubectl get secret appdb-trm -n manage -o yaml
+ echo MjY1NTY= | base64 -d
+ echo 27000 | base64
+ kubectl edit secret appdb-trm -n manage
