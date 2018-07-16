@@ -21,5 +21,34 @@ fail_remote：对端机房整体失效  将服务升主
 
 
 
+pap日志
+pom的：
+tailf /var/paas/sys/log/arbitrator-proxy/arbitrator-proxy.log
 
+cloudsoup的：
+/opt/log/oss/Product/ArbitratorProxy/arbitratorproxy-13-0 
+
+仲裁代理curl命令
+获取优先站点：
+curl -k https://128.8.95.48:8095/v2/sites/priority -v
+获取单站点状态：
+curl -k https://128.8.95.48:8095/v2/status/one/az1 -v
+
+pprof的curl命令
+curl -k http://127.0.0.1:8091/debug/pprof -v
+
+I层默认密码：Zshw3@DH
+Zshw3@DH：0000000100000001132A22D50069D4461E756275C145DC39E9679EF73648CBFBBEEBBF56CEE25A1C
+更改I层鉴权密码curl命令（未合入）：
+curl -X POST -H "Content-Type:application/json" -k https://100.109.222.190:8095/v1/changeAbsPasswd  -d'{"passwd":"Zshw3@DH"}' –v
+
+
+
+I层仲裁服务curl命令
+curl -X GET -k -H "Authorization:Basic YXJiaXRlckNsaWVudDpac2h3M0BESA==" https://10.154.254.241:2379/health
+curl -X GET -k -H "Authorization:Basic YXJiaXRlckNsaWVudDpac2h3M0BESA==" https://10.154.254.241:2379//v2/keys/monitor/status/dc1_dc2
+curl -X GET -k -H "Authorization:Basic YXJiaXRlckNsaWVudDpac2h3M0BESA==" https://10.154.254.241:2379/v2/keys/monitor/status/dc1/detail_status
+
+iplist格式
+dc1:10.175.8.147,10.175.8.148;dc2:10.175.8.149,10.175.8.150;dc3:10.175.8.151
 
