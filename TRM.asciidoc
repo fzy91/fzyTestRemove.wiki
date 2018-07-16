@@ -4,7 +4,9 @@ API 文档: Tenant Resource Manager API
 
 TRM管理以下内容：
 
-
+多租户下项目创建，查询，更新   
+项目的配额审批，申请，查询   
+项目的密钥添加、更新、查看   
 
 
 编号
